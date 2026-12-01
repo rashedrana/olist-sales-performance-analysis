@@ -245,8 +245,8 @@ Notes
   Value, Avg Delivery Days, Avg Review Score, Freight Share % — each with its
   PY companion (Revenue PY, Orders PY, …) as the delta.
 - The gauge on Page 2 uses [On-Time Delivery %] with the target set to 95.
-- FactOrders[ReviewScore] is the order's mean review score (551 orders carry
-  two review rows in the source; the prep takes the mean — see model_diagram).
+- FactOrders[ReviewScore] is the order's mean review score (543 orders carry
+  two review rows and 4 carry three in the source; the prep takes the mean, see model_diagram).
 - FactPayments is *not* scope-filtered by status in the CSV; restrict it to
   delivered orders on the Delivery & Payments page via the OrderStatus field
   of FactOrders (both facts share DimDate and DimCustomer; alternatively

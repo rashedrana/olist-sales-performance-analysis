@@ -1,5 +1,5 @@
 # Business Questions & Chart Problem-Solving
-## Olist Sales Performance Dashboard — 20 questions, 20 visual types
+## Olist Sales Performance Dashboard — 21 questions, 21 visual types
 
 Dataset: Brazilian E-Commerce Public Dataset by Olist (Kaggle, CC BY-NC-SA 4.0) —
 **99,441 orders · 112,650 order items · 103,886 payment rows · 99,224 reviews ·
@@ -239,8 +239,35 @@ stars** and *recomendo* 4.55, while comments about the *produto* itself
 average just **3.60** — praise is earned by the delivery, complaints land
 on the product.
 
+**Q21. Who are the customers, by value, and who is worth keeping?**
+Visual: **Horizontal bar chart + segment table** (revenue share by RFM segment).
+Answer: RFM segmentation of the 93,358 customers with a delivered order
+(reference date 30 Aug 2018, the last delivered purchase date in the data,
+plus one day; R and M scored in quintiles, rank-first; F in bands of 1 order
+vs 2 or more, because 97.0% of customers ordered exactly once):
+
+| Segment | Customers | Share | Revenue | Share | Mean spend |
+|---|---|---|---|---|---|
+| High-value one-off buyers | 35,207 | 37.7% | R$9,415,591 | 71.2% | R$267.44 |
+| Hibernating | 22,559 | 24.2% | R$1,257,985 | 9.5% | R$55.76 |
+| Recent one-off buyers | 21,657 | 23.2% | R$1,202,694 | 9.1% | R$55.53 |
+| Regular one-off buyers | 11,134 | 11.9% | R$616,819 | 4.7% | R$55.40 |
+| Repeat buyers | 1,865 | 2.0% | R$422,474 | 3.2% | R$226.53 |
+| Champions | 936 | 1.0% | R$305,935 | 2.3% | R$326.85 |
+
+Segments sum to 93,358 customers and R$13,221,498. The headline is
+concentration: **71.2% of revenue comes from one-off buyers who spent a lot
+once** (mean R$267.44), while only **3.0% of customers ever ordered twice**
+(max 15 orders by one customer) and the 936 Champions (recent, repeat,
+high-spending) are just 1.0% of customers. The growth lever is not more
+one-off big tickets but turning the 22,559 hibernating customers (24.2%,
+mean spend R$55.76) and the 21,657 recent one-off buyers back into a second
+order. The dashboard panel is a fixed full-dataset comparison (it ignores
+the slicers by design) and the segment table is reproduced in
+`outputs/Sales_KPI_Workbook.xlsx`.
+
 ---
 
 Retrofit coverage: choropleth ✓ · treemap (by category) ✓ · heatmap ✓ ·
-funnel ✓ · waterfall (category bridge) ✓ · word cloud ✓ — 20 questions in
+funnel ✓ · waterfall (category bridge) ✓ · word cloud ✓ · RFM panel ✓, 21 questions in
 total, each with its own visual type.

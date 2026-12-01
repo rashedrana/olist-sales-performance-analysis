@@ -54,8 +54,8 @@
   delivered-customer date − purchase timestamp (fractional days);
   EstimatedDays likewise from the promised date; IsLate = delivered after
   estimated (delivered orders only); ReviewScore = the order's mean review
-  score (the source holds 99,224 review rows for 98,673 orders — 551 orders
-  carry two rows; the prep averages them).
+  score (the source holds 99,224 review rows for 98,673 orders: 543 orders
+  carry two rows and 4 carry three; the prep averages them).
 - PaymentTotal in FactOrders reconciles with FactPayments per order; across
   delivered orders, payments total R$15,422,462 ≈ items R$13,221,498 +
   freight R$2,198,276 (the small residual is source rounding/voucher
