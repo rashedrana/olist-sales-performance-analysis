@@ -42,6 +42,13 @@ select.cbtn{appearance:none;padding-right:12px;max-width:100%}
 .chartbox{position:relative;height:300px}
 .chartbox.sm{height:262px}
 .note{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.55}
+.fixed-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.3px;color:var(--muted);border:1px solid var(--border);background:var(--bg);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:2px}
+.statline{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.55}
+.statline b{color:var(--ink)}
+.rfmtable{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.rfmtable th,.rfmtable td{padding:6px 8px;border-bottom:1px solid var(--border);text-align:right}
+.rfmtable th:first-child,.rfmtable td:first-child{text-align:left}
+.rfmtable th{color:var(--muted);font-size:11px;letter-spacing:.6px;text-transform:uppercase}
 .mapbox{position:relative;height:340px}
 .mapbox canvas{width:100%;height:100%;display:block;cursor:pointer}
 .maptip{position:absolute;pointer-events:none;background:#14201d;color:#fff;font-size:12px;font-weight:600;padding:6px 10px;border-radius:8px;opacity:0;transition:opacity .12s;white-space:nowrap;z-index:5}
@@ -125,11 +132,13 @@ footer a{color:var(--accent)}
       <h3 id="trendTitle">Item revenue per month</h3>
       <div class="chartbox"><canvas id="trendChart"></canvas></div>
       <div class="note">The marketplace ramps through 2017 and spikes in <strong>November 2017 (Black Friday)</strong> — R$987,765 of revenue and 7,289 orders, +63% more orders than October. 2016 covers Sep–Dec only (with a near-empty November, a known gap in the source), and the delivered-order view ends in Aug 2018.</div>
+      <div class="statline" id="statTrend"></div>
     </div>
     <div class="panel">
       <h3 id="stateTitle">Revenue by customer state — top 12</h3>
       <div class="chartbox"><canvas id="stateChart"></canvas></div>
       <div class="note">Click a bar to make that state the main view. São Paulo alone is 38.3% of all revenue; the top 3 states hold 63.4%.</div>
+      <div class="statline" id="statState"></div>
     </div>
   </div>
 
@@ -139,11 +148,13 @@ footer a{color:var(--accent)}
       <h3 id="catTitle">Revenue by product category</h3>
       <div class="chartbox sm"><canvas id="catChart"></canvas></div>
       <div class="note">Click a bar to slice the whole dashboard to that category. Health &amp; beauty leads on revenue (R$1.23M, 9.3%); bed, bath &amp; table leads on orders (9,272). The top 10 of 74 categories take 62.4% of revenue.</div>
+      <div class="statline" id="statCat"></div>
     </div>
     <div class="panel">
       <h3>Seasonality — revenue by calendar month</h3>
       <div class="chartbox sm"><canvas id="seasonChart"></canvas></div>
-      <div class="note">All months in the selected period combined. November towers over the year (Black Friday); December stays strong, January is the hangover.</div>
+      <div class="note">All months in the selected period combined. Within a single year, November towers over the other months (Black Friday); December stays strong, January is the hangover.</div>
+      <div class="statline" id="statSeason"></div>
     </div>
   </div>
 
@@ -153,29 +164,33 @@ footer a{color:var(--accent)}
       <h3>Delivery speed vs review score</h3>
       <div class="chartbox sm"><canvas id="delivChart"></canvas></div>
       <div class="note" id="delivNote">Bubble size = orders in the delivery-time band. Reviews fall steadily as delivery slows — and orders delivered late (after the promised date) average 2.57 stars vs 4.29 for on-time orders across the full dataset.</div>
+      <div class="statline" id="statDeliv"></div>
     </div>
     <div class="panel">
-      <h3>Payment mix — share of amount paid</h3>
+      <h3>Payment mix — share of amount paid<span class="fixed-badge">Period and state slicers only: category does not apply</span></h3>
       <div class="chartbox sm"><canvas id="payChart"></canvas></div>
-      <div class="note">Follows the period and state filters. Credit cards carry 78.5% of all money paid; the average credit-card order is split into 3.5 installments, and 67% of card orders use more than one.</div>
+      <div class="note">Follows the period and state filters. Across the full dataset, credit cards carry 78.5% of all money paid; the average credit-card order is split into 3.5 installments, and 67% of card orders use more than one.</div>
+      <div class="statline" id="statPay"></div>
     </div>
   </div>
 
   <!-- ============ CHARTS ROW 4 ============ -->
   <div class="grid2b">
     <div class="panel">
-      <h3 id="whenTitle">When do people order? — by weekday</h3>
+      <h3><span id="whenTitle">When do people order? — by weekday</span><span class="fixed-badge">Period and state slicers only: category does not apply</span></h3>
       <div style="margin-bottom:8px" class="btnrow" id="whenBtns">
         <button class="cbtn on" data-w="weekday">Weekday</button>
         <button class="cbtn" data-w="hour">Hour of day</button>
       </div>
       <div class="chartbox sm"><canvas id="whenChart"></canvas></div>
-      <div class="note">Monday is the busiest day (15,701 orders), Saturday the quietest (10,555); ordering peaks at 16:00 and nearly stops between 03:00 and 05:00.</div>
+      <div class="note">In the full dataset, Monday is the busiest day (15,701 orders), Saturday the quietest (10,555); ordering peaks at 16:00 and nearly stops between 03:00 and 05:00.</div>
+      <div class="statline" id="statWhen"></div>
     </div>
     <div class="panel">
       <h3>Cumulative item revenue</h3>
       <div class="chartbox sm"><canvas id="cumChart"></canvas></div>
       <div class="note">In the full view, cumulative revenue crosses R$10M in May 2018 — 20 months after the first orders — and ends at R$13.2M.</div>
+      <div class="statline" id="statCum"></div>
     </div>
   </div>
 
@@ -185,41 +200,63 @@ footer a{color:var(--accent)}
       <h3 id="mapTitle">Choropleth — revenue by state</h3>
       <div class="mapbox"><canvas id="mapCanvas"></canvas><div class="maptip" id="mapTip"></div></div>
       <div class="maplegend"><span>R$ 0</span><div class="grad"></div><span id="mapMax"></span></div>
-      <div class="note">Colour = item revenue in the selected period and category (square-root scale, so small states stay visible). São Paulo alone (R$5.07M) outsells the bottom 24 states combined (R$4.84M), and 13 states each hold under 1% of revenue — yet basket size flips the map: average order value is highest in Paraíba (R$218) and lowest in São Paulo (R$125), because freight makes small baskets uneconomic far from the Southeast. Click a state to slice the dashboard to it. Boundaries: IBGE.</div>
+      <div class="note">Colour = item revenue in the selected period and category (square-root scale, so small states stay visible). In the full dataset, São Paulo alone (R$5.07M) outsells the bottom 24 states combined (R$4.84M), and 13 states each hold under 1% of revenue — yet basket size flips the map: average order value is highest in Paraíba (R$218) and lowest in São Paulo (R$125), because freight makes small baskets uneconomic far from the Southeast. Click a state to slice the dashboard to it. Boundaries: IBGE.</div>
+      <div class="statline" id="statMap"></div>
     </div>
     <div class="panel">
       <h3>Treemap — revenue by product category</h3>
       <div class="treemap" id="treemap"></div>
       <div class="note">Rectangle size = item revenue in the selected period and state. The top 15 of 74 categories hold 76.3% of all revenue; the remaining 59 categories share R$3.13M (23.7%). Click a top-12 category to slice the dashboard to it.</div>
+      <div class="statline" id="statTreemap"></div>
     </div>
   </div>
 
   <!-- ============ CHARTS ROW 6: HEATMAP + FUNNEL ============ -->
   <div class="grid2b">
     <div class="panel">
-      <h3>Heatmap — orders by weekday × hour of day</h3>
+      <h3>Heatmap — orders by weekday × hour of day<span class="fixed-badge">Period and state slicers only: category does not apply</span></h3>
       <div class="heat" id="heatmap"></div>
       <div class="note" id="heatNote"></div>
+      <div class="statline" id="statHeat"></div>
     </div>
     <div class="panel">
-      <h3>Funnel — the order pipeline, all orders</h3>
+      <h3>Funnel — the order pipeline, all orders<span class="fixed-badge">Fixed comparison — ignores slicers by design</span></h3>
       <div class="funnel" id="funnel"></div>
       <div class="note">Every order ever placed — this panel ignores the slicers by design, because the delivered-order scope would hide the leaks. 97.0% of orders end up delivered; the shipped → delivered gap is mostly orders still in transit at the October 2018 snapshot (1,107 with status “shipped”). Another 2,338 orders (2.4%) were neither delivered nor canceled at the snapshot — processing, invoiced, in transit or unavailable.</div>
+      <div class="statline"><b>Stat:</b> 97.0% of orders end up delivered; the biggest leak is 1,637 approved orders that never shipped, and 1,182 shipped orders had not arrived at the snapshot. <b>Takeaway:</b> the pipeline leaks before shipping, not at the doorstep.</div>
     </div>
   </div>
 
   <!-- ============ CHARTS ROW 7: WATERFALL + WORD CLOUD ============ -->
   <div class="grid2b">
     <div class="panel">
-      <h3 id="wfTitle">Waterfall — what moved revenue, 2017 → 2018</h3>
+      <h3><span id="wfTitle">Waterfall — what moved revenue, 2017 → 2018</span><span class="fixed-badge">State slicer only: period and category do not apply</span></h3>
       <div class="chartbox sm"><canvas id="wfChart"></canvas></div>
       <div class="note">Delivered orders in the selected state (the period and category slicers do not apply — this panel is the 2017 → 2018 category bridge, and 2018 covers Jan–Aug purchases against the full 2017). The top 5 gaining and top 3 shrinking categories are shown individually; the other 66 categories are netted into one bar.</div>
+      <div class="statline" id="statWaterfall"></div>
     </div>
     <div class="panel">
-      <h3>Word cloud — what customers write in reviews</h3>
+      <h3>Word cloud — what customers write in reviews<span class="fixed-badge">Fixed comparison — ignores slicers by design</span></h3>
       <div class="cloud" id="wordCloud"></div>
       <div class="note">Word size = frequency across the 39,073 written comments left on delivered orders (Portuguese stopwords removed; 14,162 distinct words). The vocabulary is delivery-obsessed — <em>prazo</em> (deadline) 8,262 mentions, <em>antes</em> (early) 5,592, <em>chegou</em> (arrived) 5,396 — and comments mentioning <em>antes</em> average 4.69 stars, vs 3.60 for comments about the <em>produto</em> itself.</div>
+      <div class="statline"><b>Stat:</b> Comments mentioning <em>antes</em> (early) average 4.69 stars and <em>recomendo</em> 4.55, while comments about the <em>produto</em> itself average just 3.60. <b>Takeaway:</b> praise is earned by the delivery, complaints land on the product.</div>
     </div>
+  </div>
+
+
+  <!-- ============ CHARTS ROW 8: RFM SEGMENTS (Q21) ============ -->
+  <div class="panel">
+    <h3>RFM customer segments: who the revenue comes from<span class="fixed-badge">Fixed comparison — ignores slicers by design</span></h3>
+    <div class="grid2">
+      <div>
+        <div class="chartbox sm"><canvas id="rfmChart"></canvas></div>
+      </div>
+      <div>
+        <table class="rfmtable" id="rfmTable"></table>
+      </div>
+    </div>
+    <div class="statline"><b>Stat:</b> Champions are just 936 customers (1.0%) but average R$326.85 each, the highest mean spend; high-value one-off buyers are 35,207 (37.7%) and carry 71.2% of revenue at R$267.44 each; hibernating one-off buyers are 22,559 (24.2%) at R$55.76. <b>Takeaway:</b> the business runs on big one-off baskets, not repeat buyers: champions plus repeat buyers together are only 3.0% of customers and 5.5% of revenue.</div>
+    <div class="note">Segments from RFM scoring on the full delivered dataset (93,358 customers, ref date 30 Aug 2018): recency and monetary value in quintiles, frequency in bands (1 order vs 2+, because 97.0% of customers ordered exactly once). Revenue share is by segment; mean spend is item revenue per customer over the whole period. See Q21 in <code>dashboard/powerbi/QUESTIONS.md</code> and Section 4.7 of the research paper.</div>
   </div>
 
   <!-- ============ DATA SOURCE ============ -->
@@ -229,14 +266,14 @@ footer a{color:var(--accent)}
       <div><strong>Dataset:</strong> <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank" rel="noopener">Brazilian E-Commerce Public Dataset by Olist</a> (Kaggle), licence <strong>CC BY-NC-SA 4.0</strong> — downloaded from a public GitHub mirror and verified table by table against the canonical Kaggle release.</div>
       <div><strong>Coverage:</strong> 99,441 orders · 112,650 order items · 103,886 payment rows · 99,224 reviews · 32,951 products · 3,095 sellers. Orders placed 4 Sep 2016 – 17 Oct 2018; customers in all 27 Brazilian states.</div>
       <div><strong>Scope of the figures:</strong> delivered orders only — 96,478 of 99,441 (97.0%). The 625 canceled orders and the orders still in transit at the October 2018 snapshot are excluded, so purchase months run Sep 2016 – Aug 2018. Revenue is item price only; freight is reported separately (16.6% on top of item revenue).</div>
-      <div><strong>Boundaries &amp; model:</strong> state boundaries © IBGE (territorial meshes, simplified). The matching Power BI package — star schema (315,977 fact rows), DAX measures, page layout spec and 20 business questions, each answered with a different visual type — lives in this project under <code>dashboard/powerbi/</code>.</div>
+      <div><strong>Boundaries &amp; model:</strong> state boundaries © IBGE (territorial meshes, simplified). The matching Power BI package — star schema (315,977 fact rows), DAX measures, page layout spec and 21 business questions, each answered with a different visual type — lives in this project under <code>dashboard/powerbi/</code>.</div>
     </div>
   </div>
 
   <footer>
     Built by <strong>Rashed Rana</strong> as Project 4 of his Power BI dashboard series.
     This web edition mirrors the Power BI report (star-schema model, DAX measures and page layout
-    in this project under <code>dashboard/powerbi/</code>); 20 business questions, each answered with a
+    in this project under <code>dashboard/powerbi/</code>); 21 business questions, each answered with a
     different Power BI visual type, are in <code>dashboard/powerbi/QUESTIONS.md</code>.
     Data: <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank" rel="noopener">Brazilian E-Commerce Public Dataset by Olist</a>
     (Kaggle, CC BY-NC-SA 4.0), downloaded from a public GitHub mirror and verified table by table
@@ -590,6 +627,141 @@ function drawWaterfall(){
       plugins:{legend:{display:false}, tooltip:{callbacks:{label:(t)=>tips[t.dataIndex]}}}}});
 }
 
+/* RFM segments (static — full delivered dataset, Q21) */
+let rfmChart;
+function drawRfm(){
+  const rfm = DATA.rfm;
+  document.getElementById("rfmTable").innerHTML =
+    `<tr><th>Segment</th><th>Customers</th><th>Share</th><th>Revenue</th><th>Mean spend</th></tr>` +
+    rfm.segments.map(s=>`<tr><td>${s.segment}</td><td>${fmtN(s.customers)}</td><td>${s.customer_share_pct.toFixed(1)}%</td><td>${fmtFull(s.revenue)}</td><td>${fmtFull(s.mean_monetary)}</td></tr>`).join("");
+  if(rfmChart) rfmChart.destroy();
+  rfmChart = new Chart(document.getElementById("rfmChart"), {type:"bar",
+    data:{labels:rfm.segments.map(s=>s.segment), datasets:[{data:rfm.segments.map(s=>s.revenue_share_pct),
+      backgroundColor:rfm.segments.map(s=>s.segment==="Champions"?AMBER:"#3d9a8f"), borderRadius:5}]},
+    options:{indexAxis:"y", responsive:true, maintainAspectRatio:false,
+      scales:{x:{beginAtZero:true, ticks:{callback:v=>v+"%"}}, y:{grid:{display:false}, ticks:{font:{size:11}}}},
+      plugins:{legend:{display:false}, tooltip:{callbacks:{label:(t)=>t.parsed.x.toFixed(1)+"% of item revenue"}}}}});
+}
+
+/* ---------- live statistics lines (upgrade pass) ---------- */
+function ols(xs, ys){
+  const n = xs.length; if(n < 2) return null;
+  const mx = xs.reduce((a,b)=>a+b,0)/n, my = ys.reduce((a,b)=>a+b,0)/n;
+  let sxy=0, sxx=0, syy=0;
+  for(let i=0;i<n;i++){ sxy+=(xs[i]-mx)*(ys[i]-my); sxx+=(xs[i]-mx)*(xs[i]-mx); syy+=(ys[i]-my)*(ys[i]-my); }
+  if(!sxx || !syy) return {slope:0, r2:0, n};
+  const slope=sxy/sxx, inter=my-slope*mx;
+  let ssr=0; for(let i=0;i<n;i++){ const d=ys[i]-(slope*xs[i]+inter); ssr+=d*d; }
+  return {slope, r2:1-ssr/syy, n};
+}
+function pearson(xs, ys){
+  const n = xs.length; if(n < 2) return null;
+  const mx = xs.reduce((a,b)=>a+b,0)/n, my = ys.reduce((a,b)=>a+b,0)/n;
+  let sxy=0, sxx=0, syy=0;
+  for(let i=0;i<n;i++){ sxy+=(xs[i]-mx)*(ys[i]-my); sxx+=(xs[i]-mx)*(xs[i]-mx); syy+=(ys[i]-my)*(ys[i]-my); }
+  if(!sxx || !syy) return null;
+  return sxy/Math.sqrt(sxx*syy);
+}
+const NO_DATA = "No delivered orders in this selection.";
+const STAT_IDS = ["statTrend","statState","statCat","statSeason","statDeliv","statPay",
+                  "statWhen","statCum","statMap","statTreemap","statHeat","statWaterfall"];
+function setStat(id, html){ const el = document.getElementById(id); if(el) el.innerHTML = html; }
+function updateStats(){
+  const c = cur();
+  if(!c.orders){ STAT_IDS.forEach(id=>setStat(id, NO_DATA)); return; }
+  /* trend: OLS slope + R2 on the displayed metric, peak month */
+  const idx = monthIdxForYear(selYear);
+  const tvals = idx.map(i=> metric==="rev" ? c.mrev[i] : metric==="orders" ? c.mord[i] : (c.mord[i] ? c.mrev[i]/c.mord[i] : 0));
+  const tfit = ols(idx.map((_,k)=>k), tvals);
+  let pkI = 0; tvals.forEach((v,k)=>{ if(v > tvals[pkI]) pkI = k; });
+  const tunit = metric==="orders" ? "orders" : "R$";
+  const slopeTxt = (tfit.slope>=0?"+":"\u2212") + (tunit==="R$" ? fmtR(Math.abs(tfit.slope)) : fmtN(Math.abs(tfit.slope)));
+  setStat("statTrend", tfit
+    ? `<b>Stat:</b> Trend slope ${slopeTxt} per month (R\u00b2 ${tfit.r2.toFixed(2)}) over ${tfit.n} months; peak ${MLAB[idx[pkI]]} at ${metric==="orders" ? fmtN(tvals[pkI])+" orders" : fmtFull(tvals[pkI])}. <b>Takeaway:</b> ${tfit.r2 < 0.10 ? "no clear trend in this selection, the monthly figures are essentially flat or noisy" : tfit.slope>=0 ? "the series is still climbing across the selected period" : "the series is falling across the selected period"}. Series shown in full for the selected period, by design.`
+    : `<b>Stat:</b> Too few months in this selection for a trend slope.`);
+  /* state bar: leader + top-3 concentration */
+  const spairs = DATA.states.map(s=>[s, cell(selYear, s, selCat).rev]).sort((a,b)=>b[1]-a[1]);
+  const sTot = cell(selYear, "ALL", selCat).rev; // the state chart is the all-states breakdown
+  const stop3 = spairs.slice(0,3).reduce((a,p)=>a+p[1],0);
+  setStat("statState", sTot
+    ? `<b>Stat:</b> ${DATA.stateNames[spairs[0][0]]} leads all states with ${fmtFull(spairs[0][1])} (${(spairs[0][1]/sTot*100).toFixed(1)}% of revenue in this period and category); the top 3 states hold ${(stop3/sTot*100).toFixed(1)}%. <b>Takeaway:</b> ${stop3/sTot*100 >= 60 ? "revenue stays concentrated in the top states in this selection" : "revenue is spread more evenly across states in this selection"}.`
+    : NO_DATA);
+  /* category bar: leader + share */
+  const cpairs = DATA.categories.filter(cc=>cc!=="Other").map(cc=>[cc, cell(selYear, selState, cc).rev]).sort((a,b)=>b[1]-a[1]);
+  const cTot = cell(selYear, selState, "ALL").rev; // the category chart is the all-categories breakdown
+  const cOther = cell(selYear, selState, "Other").rev;
+  setStat("statCat", cTot
+    ? `<b>Stat:</b> ${CATNAME(cpairs[0][0])} leads with ${fmtFull(cpairs[0][1])} (${(cpairs[0][1]/cTot*100).toFixed(1)}% of revenue in this state and period); the Other bucket (62 small categories) holds ${(cOther/cTot*100).toFixed(1)}%. <b>Takeaway:</b> ${cpairs[0][1]/cTot*100 >= 15 ? "one category dominates this selection" : "no single category dominates this selection"}.`
+    : NO_DATA);
+  /* seasonality: peak calendar month */
+  const cal = Array(12).fill(0);
+  idx.forEach(i=>{ cal[(i+8)%12] += c.mrev[i]; });
+  const names = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  let pkM = 0; cal.forEach((v,k)=>{ if(v > cal[pkM]) pkM = k; });
+  setStat("statSeason", c.rev
+    ? `<b>Stat:</b> Peak calendar month in this selection: ${names[pkM]} at ${fmtFull(cal[pkM])} (${(cal[pkM]/c.rev*100).toFixed(1)}% of selection revenue). <b>Takeaway:</b> ${pkM===10 ? "November (Black Friday) towers over the year in this selection too" : "the seasonal peak in this selection is "+names[pkM]}.`
+    : NO_DATA);
+  /* delivery: Pearson r between band midpoint and avg score */
+  const mids = [2.5, 8, 13, 18, 25.5, 40];
+  const bx = [], by = [];
+  c.bk.forEach((b,i)=>{ if(b[1]){ bx.push(mids[i]); by.push(b[0]/b[1]); } });
+  const r = pearson(bx, by);
+  const lateRate = c.dcnt ? (c.late/c.dcnt*100).toFixed(1) : null;
+  setStat("statDeliv", r===null
+    ? `<b>Stat:</b> Too few delivery bands with reviews in this selection for a correlation.`
+    : `<b>Stat:</b> Review score vs delivery time: r = ${r.toFixed(2)} across ${bx.length} bands${lateRate!==null ? `; ${lateRate}% of orders in this selection arrived late` : ""}. <b>Takeaway:</b> ${r < -0.5 ? "slower delivery means lower scores in this selection too" : "the delivery-speed link is weak in this selection"}.`);
+  /* payment mix: credit share vs the full dataset */
+  const pay = DATA.payments[`${selYear}|${selState}`] || {};
+  const ptot = Object.values(pay).reduce((a,t)=>a+t.value,0);
+  const payAll = DATA.payments["ALL|ALL"] || {};
+  const ptotAll = Object.values(payAll).reduce((a,t)=>a+t.value,0);
+  const ccAll = ptotAll && payAll.credit_card ? payAll.credit_card.value/ptotAll*100 : 78.5;
+  const payTop = Object.entries(pay).sort((a,b)=>b[1].value-a[1].value)[0];
+  const ccShare = pay.credit_card ? pay.credit_card.value/ptot*100 : 0;
+  setStat("statPay", !ptot
+    ? `<b>Stat:</b> No payments in this selection.`
+    : `<b>Stat:</b> Credit card carries ${ccShare.toFixed(1)}% of money paid in this selection, vs ${ccAll.toFixed(1)}% across the full dataset (${(ccShare-ccAll)>=0?"+":""}${(ccShare-ccAll).toFixed(1)} pp). Payment mix follows the period and state slicers only, not the category slicer. <b>Takeaway:</b> ${ccShare >= 50 ? "credit stays the default way to pay in this selection" : "credit is not the default here: " + (PAYNAME[payTop[0]]||payTop[0]) + " carries the most money (" + (payTop[1].value/ptot*100).toFixed(1) + "%) in this selection"}.`);
+  /* weekday/hour: peaks */
+  const w = DATA.weekdayHour[`${selYear}|${selState}`] || {weekday:Array(7).fill(0), hour:Array(24).fill(0)};
+  const wdNames = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+  let pkWd = 0, pkHr = 0;
+  w.weekday.forEach((v,k)=>{ if(v > w.weekday[pkWd]) pkWd = k; });
+  w.hour.forEach((v,k)=>{ if(v > w.hour[pkHr]) pkHr = k; });
+  setStat("statWhen", `<b>Stat:</b> Busiest day in this selection: ${wdNames[pkWd]} (${fmtN(w.weekday[pkWd])} orders); busiest hour: ${String(pkHr).padStart(2,"0")}:00 (${fmtN(w.hour[pkHr])} orders). Follows the period and state slicers only, not the category slicer. <b>Takeaway:</b> ${pkWd < 5 ? "ordering in this selection is still a weekday habit" : "the weekend leads ordering in this selection"}.`);
+  /* cumulative: R$10M crossing within the selection */
+  let run = 0, cross = -1;
+  const cumData = idx.map(i=>{ run += c.mrev[i]; if(cross < 0 && run >= 1e7) cross = i; return run; });
+  setStat("statCum", cross >= 0
+    ? `<b>Stat:</b> Cumulative revenue in this selection crosses R$10M in ${MLAB[cross]} and ends at ${fmtFull(run)}. <b>Takeaway:</b> the curve is still bending upward at the end of the selected period.`
+    : `<b>Stat:</b> Cumulative revenue in this selection does not reach R$10M (ends at ${fmtFull(run)}). <b>Takeaway:</b> the R$10M milestone belongs to the full-period view.`);
+  /* choropleth: AOV contrast across states */
+  const aovs = DATA.states.map(s=>{ const cc2 = cell(selYear, s, selCat); return [s, cc2.orders ? cc2.rev/cc2.orders : null]; }).filter(p=>p[1]!==null).sort((a,b)=>b[1]-a[1]);
+  setStat("statMap", aovs.length < 2
+    ? `<b>Stat:</b> Too few states with orders in this selection for a basket-size contrast.`
+    : `<b>Stat:</b> Average order value is highest in ${DATA.stateNames[aovs[0][0]]} (${fmtFull(aovs[0][1])}) and lowest in ${DATA.stateNames[aovs[aovs.length-1][0]]} (${fmtFull(aovs[aovs.length-1][1])}) across the states in this period and category. <b>Takeaway:</b> far-from-the-Southeast customers order rarely but big, because freight makes small baskets uneconomic.`);
+  /* treemap: top-15 concentration in the selection */
+  const arr = DATA.catFull[`${selYear}|${selState}`] || DATA.allCategories.map(()=>0);
+  const tTot = arr.reduce((a,v)=>a+v,0);
+  const tTop = [...arr].sort((a,b)=>b-a).slice(0,15).reduce((a,v)=>a+v,0);
+  setStat("statTreemap", tTot
+    ? `<b>Stat:</b> The top 15 categories hold ${(tTop/tTot*100).toFixed(1)}% of revenue in this selection; the other 59 share ${fmtFull(tTot-tTop)}. <b>Takeaway:</b> ${tTop/tTot*100 >= 70 ? "assortment breadth still matters, but the hits dominate this selection" : "the long tail carries a large part of revenue in this selection"}.`
+    : NO_DATA);
+  /* heatmap: 09-18 and weekend shares in the selection */
+  const hm = DATA.whMatrix[`${selYear}|${selState}`] || ZMATRIX();
+  const hTot = hm.reduce((a,row)=>a+row.reduce((x,y)=>x+y,0),0);
+  const hDay = hTot ? hm.reduce((a,row)=>a+row.slice(9,19).reduce((x,y)=>x+y,0),0)/hTot*100 : 0;
+  const hWe = hTot ? hm.slice(5).reduce((a,row)=>a+row.reduce((x,y)=>x+y,0),0)/hTot*100 : 0;
+  setStat("statHeat", hTot
+    ? `<b>Stat:</b> In this selection, ${hDay.toFixed(1)}% of orders are placed between 09:00 and 18:00 and ${hWe.toFixed(1)}% on weekends. Follows the period and state slicers only, not the category slicer. <b>Takeaway:</b> demand stays a weekday-afternoon phenomenon in this selection.`
+    : NO_DATA);
+  /* waterfall: top gainer / decliner in the selected state */
+  const a17 = DATA.catFull[`2017|${selState}`], a18 = DATA.catFull[`2018|${selState}`];
+  if(!a17 || !a18){ setStat("statWaterfall", NO_DATA); return; }
+  const dl = DATA.allCategories.map((cc,i)=>[cc, a18[i]-a17[i]]).sort((x,y)=>y[1]-x[1]);
+  const net = dl.reduce((a,p)=>a+p[1],0);
+  setStat("statWaterfall", `<b>Stat:</b> In ${selState==="ALL" ? "all Brazil" : DATA.stateNames[selState]}, revenue ${net>=0 ? "rose" : "fell"} by ${fmtFull(Math.abs(net))} from 2017 to 2018 (Jan-Aug); biggest builder ${CATNAME(dl[0][0])} (${dl[0][1]>=0?"+":""}${fmtFull(dl[0][1])}), biggest drag ${CATNAME(dl[dl.length-1][0])} (${fmtFull(dl[dl.length-1][1])}). <b>Takeaway:</b> ${dl[0][1] > 0 && dl[dl.length-1][1] < 0 ? "growth and decline sit side by side across categories" : "the bridge is one-sided in this state"}.`);
+}
+
 /* word cloud (static — full delivered-order review corpus) */
 function drawCloud(){
   const wc = DATA.wordCloud, max = wc.words.length ? wc.words[0].n : 1;
@@ -602,9 +774,10 @@ function refresh(){
   document.getElementById("kpis").innerHTML = kpiHTML();
   drawTrend(); drawStates(); drawCats(); drawSeason(); drawDeliv(); drawPay(); drawWhen(); drawCum();
   drawMap(); drawTreemap(); drawHeat(); drawWaterfall();
+  updateStats();
 }
 refresh();
-drawFunnel(); drawCloud();
+drawFunnel(); drawCloud(); drawRfm();
 let rszT; window.addEventListener("resize", ()=>{ clearTimeout(rszT); rszT = setTimeout(()=>{ mapSize = ""; drawMap(); drawTreemap(); }, 200); });
 </script>
 </body>
