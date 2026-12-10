@@ -43,7 +43,7 @@ Funktionen:
 Die meisten Panels folgen allen drei Filtern (Zeitraum, Bundesstaat des
 Kunden, Produktkategorie). Drei Panels sind feste Vergleiche über den
 gesamten Datensatz und tragen eine sichtbare Kennzeichnung mit dem Text
-"Fixed comparison — ignores slicers by design": der Bestelltrichter (alle
+"Fixed comparison, ignores slicers by design": der Bestelltrichter (alle
 99.441 Bestellungen), die Wortwolke der Bewertungen (der gesamte
 Bewertungskorpus) und das RFM-Panel (alle 93.358 Kunden). Zwei weitere
 Panels folgen nur einigen Filtern und geben dies auf dem Panel an: das
@@ -117,7 +117,7 @@ Zenodo veröffentlicht.
 ## Daten
 Brazilian E-Commerce Public Dataset von Olist (Kaggle,
 `olistbr/brazilian-ecommerce`, CC BY-NC-SA 4.0), echte, anonymisierte
-Bestellungen des Olist-Marktplatzes, 4. Sep 2016 – 17. Okt 2018. Kaggle
+Bestellungen des Olist-Marktplatzes, 4. Sep 2016–17. Okt 2018. Kaggle
 erfordert ein Konto, daher wurden die CSVs von einem öffentlichen
 GitHub-Spiegel heruntergeladen (AC020907/olist-ecommerce-analytics-bi,
 `data/raw/`) und **Tabelle für Tabelle gegen die kanonischen Größen
@@ -132,7 +132,7 @@ Ergebnisse aus ihnen neu auf.
   96.478 von 99.441 Bestellungen (97,0 %). Die 625 stornierten
   Bestellungen und die Bestellungen, die zum Zeitpunkt der
   Datenerfassung (Okt 2018) noch unterwegs waren, sind ausgeschlossen;
-  in diesem Umfang laufen die Kaufmonate **Sep 2016 – Aug 2018**;
+  in diesem Umfang laufen die Kaufmonate **Sep 2016–Aug 2018**;
   Sep–Okt-2018-Käufe existieren in den Rohdaten, waren aber noch nicht
   geliefert.
 - **2016 ist ein Stub-Jahr** (Sep–Dez, 267 gelieferte Bestellungen) und

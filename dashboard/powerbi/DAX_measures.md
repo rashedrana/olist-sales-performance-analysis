@@ -1,4 +1,4 @@
-# DAX Measures — Olist Sales Performance (Power BI)
+# DAX Measures, Olist Sales Performance (Power BI)
 
 Model tables: `FactOrderItems`, `FactOrders`, `FactPayments`, `DimCustomer`,
 `DimSeller`, `DimProduct`, `DimDate`, `DimState`.
@@ -204,7 +204,7 @@ DIVIDE ( [Delivered Orders], [Orders Placed] ) * 100
 (Funnel Q18: stages Placed → Delivered use [Orders Placed] and
 [Delivered Orders]; [Canceled Orders] already exists above. The approved /
 shipped milestones come from the source timestamps `order_approved_at` and
-`order_delivered_carrier_date`, which the star schema does not carry — add
+`order_delivered_carrier_date`, which the star schema does not carry, add
 them as columns on FactOrders before import if the funnel needs all four
 stages in Power BI. The web edition reads them from the raw orders table.)
 
@@ -234,7 +234,7 @@ import (or a small DimTime table); the measure on the visual is simply
 Word cloud Q20 uses the WordCloud custom visual over the review comment
 text. Review *text* is not in the star schema (only the order's mean
 ReviewScore), so import `olist_order_reviews_dataset.csv` as a standalone
-table if the cloud is needed in Power BI; no DAX is involved — the visual
+table if the cloud is needed in Power BI; no DAX is involved, the visual
 counts words itself. The web edition tokenises the 39,073 delivered-order
 comments directly (Portuguese stopwords removed).
 
@@ -242,7 +242,7 @@ comments directly (Portuguese stopwords removed).
 
 Notes
 - KPI cards on Page 1 use: Total Revenue, Delivered Orders, Average Order
-  Value, Avg Delivery Days, Avg Review Score, Freight Share % — each with its
+  Value, Avg Delivery Days, Avg Review Score, Freight Share %, each with its
   PY companion (Revenue PY, Orders PY, …) as the delta.
 - The gauge on Page 2 uses [On-Time Delivery %] with the target set to 95.
 - FactOrders[ReviewScore] is the order's mean review score (543 orders carry

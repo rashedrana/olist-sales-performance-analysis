@@ -51,7 +51,7 @@ R["purchase_range"] = [str(orders.order_purchase_timestamp.min()),
 R["order_status_counts"] = orders.order_status.value_counts().to_dict()
 R["total_orders"] = len(orders)
 
-# ---------- category names ----------
+# category names
 tr = dict(zip(trans.product_category_name, trans.product_category_name_english))
 products["cat_en"] = products.product_category_name.map(tr)
 products["cat_en"] = products["cat_en"].fillna(
@@ -64,7 +64,7 @@ R["n_sellers_total"] = int(sellers.seller_id.nunique())
 R["n_customer_rows"] = int(customers.customer_id.nunique())
 R["n_unique_customers"] = int(customers.customer_unique_id.nunique())
 
-# ---------- delivered scope ----------
+# delivered scope
 deliv = orders[orders.order_status == "delivered"].copy()
 R["delivered_orders"] = len(deliv)
 ditems = items[items.order_id.isin(deliv.order_id)].copy()
@@ -102,7 +102,7 @@ R["by_year"] = {str(y): {"orders": int((yr.year == y).sum()),
                          "revenue": round(float(yrev.get(y, 0)), 2)}
                 for y in sorted(yr.year.dropna().unique())}
 
-# ---------- categories ----------
+# categories
 cat = ditems.groupby("cat_en").agg(items=("price", "size"),
                                    revenue=("price", "sum"),
                                    avg_price=("price", "mean"),
@@ -117,7 +117,7 @@ R["top_categories"] = {k: {"items": int(v["items"]),
 R["top3_category_share_pct"] = round(float(cat.head(3).share_pct.sum()), 1)
 R["top10_category_share_pct"] = round(float(cat.head(10).share_pct.sum()), 1)
 
-# ---------- geography ----------
+# geography
 deliv = deliv.merge(customers[["customer_id", "customer_state",
                                "customer_unique_id"]],
                     on="customer_id", how="left")
@@ -171,7 +171,7 @@ R["delivery_monthly"] = {str(k): {"actual": round(float(v.actual), 1),
                                   "late_pct": round(float(v.late), 1)}
                          for k, v in dmonth.iterrows()}
 
-# ---------- payments (delivered orders) ----------
+# payments (delivered orders)
 dpay = payments[payments.order_id.isin(deliv.order_id)].copy()
 R["payment_rows_delivered"] = len(dpay)
 pt = dpay.groupby("payment_type").agg(n_rows=("payment_value", "size"),
@@ -198,7 +198,7 @@ R["orders_multi_payment_pct"] = round(100 * float((multi > 1).mean()), 1)
 R["orders_with_voucher_pct"] = round(
     100 * float(dpay[dpay.payment_type == "voucher"].order_id.nunique()) / len(deliv), 1)
 
-# ---------- reviews ----------
+# reviews
 drev = reviews[reviews.order_id.isin(deliv.order_id)].copy()
 R["review_rows_delivered"] = len(drev)
 R["orders_with_review_pct"] = round(
@@ -237,7 +237,7 @@ R["review_by_delivery_days"] = {
     str(k): round(float(v), 2)
     for k, v in dd.groupby("db", observed=True).review.mean().items()}
 
-# ---------- RFM (delivered; customer_unique_id) ----------
+# RFM (delivered; customer_unique_id)
 cust_rev = ditems.groupby(ditems.order_id.map(
     deliv.set_index("order_id")["customer_unique_id"])).price.sum()
 cust_orders = deliv.groupby("customer_unique_id").order_id.nunique()
@@ -316,7 +316,7 @@ ax1.set_ylabel("Delivered orders"); ax1.set_xlabel("Purchase month")
 ax2 = ax1.twinx(); ax2.plot(idx, mr, color=ACC2, lw=1.8, marker="o", ms=3,
                              label="Item revenue")
 ax2.set_ylabel("Item revenue (R$ million)")
-ax1.set_title("Monthly delivered orders and item revenue, Sep 2016 - Oct 2018")
+ax1.set_title("Monthly delivered orders and item revenue, Sep 2016–Oct 2018")
 save(fig, "fig1_monthly_trend.png")
 
 top = cat.head(10).iloc[::-1]

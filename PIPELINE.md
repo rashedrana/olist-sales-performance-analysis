@@ -34,7 +34,7 @@ compares the result with the committed files, it does not rewrite the pipeline.
   99,441 (97.0%). The facts keep **all** rows with an `OrderStatus` column, so
   canceled and in-flight analysis stays possible; the scope is applied in the
   measures, not by deleting rows.
-- **Time.** MonthIdx 0 = 2016-09; the delivered view runs 24 months, Sep 2016 –
+- **Time.** MonthIdx 0 = 2016-09; the delivered view runs 24 months, Sep 2016
   Aug 2018. 2016 is a stub year (Sep–Dec, 267 delivered orders) with a
   near-empty November, a known gap in the source kept as-is.
 - **Money.** Item revenue is item price only; freight is tracked separately

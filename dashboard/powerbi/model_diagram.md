@@ -1,4 +1,4 @@
-# Star Schema — Olist Sales Performance (Power BI model)
+# Star Schema, Olist Sales Performance (Power BI model)
 
 ```
                     DimDate                        DimState
@@ -34,7 +34,7 @@
 | FactOrderItems | order × item | 112,650 | Every order item in the source: price and freight value, with customer, seller, product and purchase-date keys plus the order's status (filter to `delivered` for the sales scope) |
 | FactOrders | order | 99,441 | One row per order: status, item count, item revenue, freight total, payment total, max installments, mean review score, delivery days vs estimate, late flag |
 | FactPayments | order × payment row | 103,886 | Every payment row: type (credit card, boleto, voucher, debit card), installments, value |
-| DimCustomer | customer (order instance) | 99,441 | The source's per-order customer row, carrying `CustomerUniqueID` — the real person (96,096 distinct people) — plus city, state, ZIP prefix |
+| DimCustomer | customer (order instance) | 99,441 | The source's per-order customer row, carrying `CustomerUniqueID`, the real person (96,096 distinct people), plus city, state, ZIP prefix |
 | DimSeller | seller | 3,095 | Seller city, state, ZIP prefix (2,970 sellers have delivered sales) |
 | DimProduct | product | 32,951 | Portuguese category + English translation, weight and dimensions; 610 products have no category in the source (`unknown`) |
 | DimDate | day | 774 | 2016-09-04 → 2018-10-17 (first purchase → last recorded delivery): year, month, year-month, quarter, weekday, weekend flag |
@@ -44,7 +44,7 @@
 - Three facts share conformed dimensions (DimDate, DimCustomer, DimState):
   an item-grain transaction fact for revenue, an order-grain fact for
   delivery/review/service measures, and a payment-grain fact for the money
-  mix. Total fact rows: **315,977** — the largest model of the four projects
+  mix. Total fact rows: **315,977**, the largest model of the four projects
   in this series.
 - The facts keep **all** orders with an `OrderStatus` column; the dashboard's
   sales scope (delivered only: 96,478 orders, 110,197 items) is applied in
@@ -67,5 +67,5 @@
 - Source data: the 9 CSVs of the Olist Brazilian E-Commerce Public Dataset
   in this project's `data/` folder (Kaggle, CC BY-NC-SA 4.0; downloaded from
   a public GitHub mirror and verified row-by-row against the canonical
-  table sizes) — so the dashboard, the QUESTIONS answers and the raw data
+  table sizes), so the dashboard, the QUESTIONS answers and the raw data
   always agree number for number.

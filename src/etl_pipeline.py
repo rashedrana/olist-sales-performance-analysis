@@ -1,4 +1,4 @@
-"""ETL pipeline — Olist Sales Performance (Sales project).
+"""ETL pipeline, Olist Sales Performance (Sales project).
 
 Formalises the extract → transform → load flow that already exists as
 ``prep.py`` (the project's one-file builder). This script does NOT rewrite
@@ -29,14 +29,14 @@ load      write the 8 star-schema CSVs (``dashboard/powerbi/data/``),
 Transform rules (verified against the committed files, 2026-12-01):
 Delivered scope is OrderStatus == 'delivered' (96,478 of 99,441 orders)
 for every sales figure; the facts keep ALL rows with an OrderStatus column.
-MonthIdx 0 = 2016-09; the delivered view runs 24 months, Sep 2016 – Aug 2018.
+MonthIdx 0 = 2016-09; the delivered view runs 24 months, Sep 2016–Aug 2018.
 Item revenue is item price only; freight is tracked separately. Review score
 per order is the mean of its review rows (543 orders carry two rows and 4 carry three).
 Category buckets for the web cells are the top 12 categories by revenue plus
 'Other'; an order with items in several categories counts once in each.
 Delivery-time bands are prep.py's BUCKETS with GAPS (5,6), (10,11), (15,16),
 (20,21), (30,31): DeliveryDays is a fractional-day float, so 16,752
-delivered orders (17.4%) fall in no band — the band table in QUESTIONS.md Q6
+delivered orders (17.4%) fall in no band, the band table in QUESTIONS.md Q6
 covers 79,718 orders, and the dashboard's bk cells count reviewed orders
 only. Money is rounded to 2 dp in the facts and in data.json.
 
@@ -48,7 +48,7 @@ compat patch (drop the keyword) to the SCRATCH COPY only; the committed
 rebuilt stats_report.txt differs only in numpy repr formatting, see below).
 ``stats_report.txt`` also differs cosmetically: the committed file was
 written with NumPy 2.x, which prints ``np.float64(12046.0)`` in dicts,
-while this machine's NumPy 1.x prints ``12046.0`` — same numbers, 4 lines.
+while this machine's NumPy 1.x prints ``12046.0``, same numbers, 4 lines.
 
 Usage:
     python src/etl_pipeline.py [--validate-only] [--out-dir DIR]
@@ -174,7 +174,7 @@ def main() -> None:
                 for d in diffs:
                     print("  -", d)
                 raise SystemExit(1)
-            print("VALIDATE: OK — prep.py rebuild reproduces every committed "
+            print("VALIDATE: OK, prep.py rebuild reproduces every committed "
                   "artifact (data.json modulo the documented rfm append; "
                   "stats_report.txt modulo the documented repr quirk)")
         else:

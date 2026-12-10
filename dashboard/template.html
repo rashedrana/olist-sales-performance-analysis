@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Olist Sales Performance Dashboard — 96,478 Orders, R$13.2M Revenue, 2016–2018</title>
-<meta name="description" content="Interactive sales-performance dashboard on the Olist Brazilian E-Commerce dataset: R$13.2M item revenue across 96,478 delivered orders, 27 states and 74 product categories, 2016–2018 — revenue, delivery speed, review scores, payments and the Black Friday spike. Real public data from Olist (Kaggle). By Rashed Rana.">
+<title>Olist Sales Performance Dashboard: 96,478 Orders, R$13.2M Revenue, 2016–2018</title>
+<meta name="description" content="Interactive sales-performance dashboard on the Olist Brazilian E-Commerce dataset: R$13.2M item revenue across 96,478 delivered orders, 27 states and 74 product categories, 2016–2018, revenue, delivery speed, review scores, payments and the Black Friday spike. Real public data from Olist (Kaggle). By Rashed Rana.">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
 :root{
@@ -84,7 +84,7 @@ footer a{color:var(--accent)}
   <header>
     <div>
       <h1>Olist Sales Performance <span class="thin">Dashboard</span></h1>
-      <div class="sub">R$13.2M of item revenue, 96,478 delivered orders, 27 states and 74 product categories · Brazil, Sep 2016 – Aug 2018 · Data: Olist Brazilian E-Commerce Public Dataset (Kaggle, CC BY-NC-SA 4.0)</div>
+      <div class="sub">R$13.2M of item revenue, 96,478 delivered orders, 27 states and 74 product categories · Brazil, Sep 2016–Aug 2018 · Data: Olist Brazilian E-Commerce Public Dataset (Kaggle, CC BY-NC-SA 4.0)</div>
     </div>
     <div class="links">
       <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank" rel="noopener">Dataset (Kaggle)</a>
@@ -131,11 +131,11 @@ footer a{color:var(--accent)}
     <div class="panel">
       <h3 id="trendTitle">Item revenue per month</h3>
       <div class="chartbox"><canvas id="trendChart"></canvas></div>
-      <div class="note">The marketplace ramps through 2017 and spikes in <strong>November 2017 (Black Friday)</strong> — R$987,765 of revenue and 7,289 orders, +63% more orders than October. 2016 covers Sep–Dec only (with a near-empty November, a known gap in the source), and the delivered-order view ends in Aug 2018.</div>
+      <div class="note">The marketplace ramps through 2017 and spikes in <strong>November 2017 (Black Friday)</strong>, R$987,765 of revenue and 7,289 orders, +63% more orders than October. 2016 covers Sep–Dec only (with a near-empty November, a known gap in the source), and the delivered-order view ends in Aug 2018.</div>
       <div class="statline" id="statTrend"></div>
     </div>
     <div class="panel">
-      <h3 id="stateTitle">Revenue by customer state — top 12</h3>
+      <h3 id="stateTitle">Revenue by customer state: top 12</h3>
       <div class="chartbox"><canvas id="stateChart"></canvas></div>
       <div class="note">Click a bar to make that state the main view. São Paulo alone is 38.3% of all revenue; the top 3 states hold 63.4%.</div>
       <div class="statline" id="statState"></div>
@@ -151,7 +151,7 @@ footer a{color:var(--accent)}
       <div class="statline" id="statCat"></div>
     </div>
     <div class="panel">
-      <h3>Seasonality — revenue by calendar month</h3>
+      <h3>Seasonality: revenue by calendar month</h3>
       <div class="chartbox sm"><canvas id="seasonChart"></canvas></div>
       <div class="note">All months in the selected period combined. Within a single year, November towers over the other months (Black Friday); December stays strong, January is the hangover.</div>
       <div class="statline" id="statSeason"></div>
@@ -163,11 +163,11 @@ footer a{color:var(--accent)}
     <div class="panel">
       <h3>Delivery speed vs review score</h3>
       <div class="chartbox sm"><canvas id="delivChart"></canvas></div>
-      <div class="note" id="delivNote">Bubble size = orders in the delivery-time band. Reviews fall steadily as delivery slows — and orders delivered late (after the promised date) average 2.57 stars vs 4.29 for on-time orders across the full dataset.</div>
+      <div class="note" id="delivNote">Bubble size = orders in the delivery-time band. Reviews fall steadily as delivery slows, and orders delivered late (after the promised date) average 2.57 stars vs 4.29 for on-time orders across the full dataset.</div>
       <div class="statline" id="statDeliv"></div>
     </div>
     <div class="panel">
-      <h3>Payment mix — share of amount paid<span class="fixed-badge">Period and state slicers only: category does not apply</span></h3>
+      <h3>Payment mix: share of amount paid<span class="fixed-badge">Period and state slicers only: category does not apply</span></h3>
       <div class="chartbox sm"><canvas id="payChart"></canvas></div>
       <div class="note">Follows the period and state filters. Across the full dataset, credit cards carry 78.5% of all money paid; the average credit-card order is split into 3.5 installments, and 67% of card orders use more than one.</div>
       <div class="statline" id="statPay"></div>
@@ -177,7 +177,7 @@ footer a{color:var(--accent)}
   <!-- ============ CHARTS ROW 4 ============ -->
   <div class="grid2b">
     <div class="panel">
-      <h3><span id="whenTitle">When do people order? — by weekday</span><span class="fixed-badge">Period and state slicers only: category does not apply</span></h3>
+      <h3><span id="whenTitle">When do people order?: by weekday</span><span class="fixed-badge">Period and state slicers only: category does not apply</span></h3>
       <div style="margin-bottom:8px" class="btnrow" id="whenBtns">
         <button class="cbtn on" data-w="weekday">Weekday</button>
         <button class="cbtn" data-w="hour">Hour of day</button>
@@ -189,7 +189,7 @@ footer a{color:var(--accent)}
     <div class="panel">
       <h3>Cumulative item revenue</h3>
       <div class="chartbox sm"><canvas id="cumChart"></canvas></div>
-      <div class="note">In the full view, cumulative revenue crosses R$10M in May 2018 — 20 months after the first orders — and ends at R$13.2M.</div>
+      <div class="note">In the full view, cumulative revenue crosses R$10M in May 2018, 20 months after the first orders, and ends at R$13.2M.</div>
       <div class="statline" id="statCum"></div>
     </div>
   </div>
@@ -197,14 +197,14 @@ footer a{color:var(--accent)}
   <!-- ============ CHARTS ROW 5: CHOROPLETH + TREEMAP ============ -->
   <div class="grid2b">
     <div class="panel">
-      <h3 id="mapTitle">Choropleth — revenue by state</h3>
+      <h3 id="mapTitle">Choropleth: revenue by state</h3>
       <div class="mapbox"><canvas id="mapCanvas"></canvas><div class="maptip" id="mapTip"></div></div>
       <div class="maplegend"><span>R$ 0</span><div class="grad"></div><span id="mapMax"></span></div>
-      <div class="note">Colour = item revenue in the selected period and category (square-root scale, so small states stay visible). In the full dataset, São Paulo alone (R$5.07M) outsells the bottom 24 states combined (R$4.84M), and 13 states each hold under 1% of revenue — yet basket size flips the map: average order value is highest in Paraíba (R$218) and lowest in São Paulo (R$125), because freight makes small baskets uneconomic far from the Southeast. Click a state to slice the dashboard to it. Boundaries: IBGE.</div>
+      <div class="note">Colour = item revenue in the selected period and category (square-root scale, so small states stay visible). In the full dataset, São Paulo alone (R$5.07M) outsells the bottom 24 states combined (R$4.84M), and 13 states each hold under 1% of revenue, yet basket size flips the map: average order value is highest in Paraíba (R$218) and lowest in São Paulo (R$125), because freight makes small baskets uneconomic far from the Southeast. Click a state to slice the dashboard to it. Boundaries: IBGE.</div>
       <div class="statline" id="statMap"></div>
     </div>
     <div class="panel">
-      <h3>Treemap — revenue by product category</h3>
+      <h3>Treemap: revenue by product category</h3>
       <div class="treemap" id="treemap"></div>
       <div class="note">Rectangle size = item revenue in the selected period and state. The top 15 of 74 categories hold 76.3% of all revenue; the remaining 59 categories share R$3.13M (23.7%). Click a top-12 category to slice the dashboard to it.</div>
       <div class="statline" id="statTreemap"></div>
@@ -214,15 +214,15 @@ footer a{color:var(--accent)}
   <!-- ============ CHARTS ROW 6: HEATMAP + FUNNEL ============ -->
   <div class="grid2b">
     <div class="panel">
-      <h3>Heatmap — orders by weekday × hour of day<span class="fixed-badge">Period and state slicers only: category does not apply</span></h3>
+      <h3>Heatmap: orders by weekday × hour of day<span class="fixed-badge">Period and state slicers only: category does not apply</span></h3>
       <div class="heat" id="heatmap"></div>
       <div class="note" id="heatNote"></div>
       <div class="statline" id="statHeat"></div>
     </div>
     <div class="panel">
-      <h3>Funnel — the order pipeline, all orders<span class="fixed-badge">Fixed comparison — ignores slicers by design</span></h3>
+      <h3>Funnel: the order pipeline, all orders<span class="fixed-badge">Fixed comparison: ignores slicers by design</span></h3>
       <div class="funnel" id="funnel"></div>
-      <div class="note">Every order ever placed — this panel ignores the slicers by design, because the delivered-order scope would hide the leaks. 97.0% of orders end up delivered; the shipped → delivered gap is mostly orders still in transit at the October 2018 snapshot (1,107 with status “shipped”). Another 2,338 orders (2.4%) were neither delivered nor canceled at the snapshot — processing, invoiced, in transit or unavailable.</div>
+      <div class="note">Every order ever placed, this panel ignores the slicers by design, because the delivered-order scope would hide the leaks. 97.0% of orders end up delivered; the shipped → delivered gap is mostly orders still in transit at the October 2018 snapshot (1,107 with status “shipped”). Another 2,338 orders (2.4%) were neither delivered nor canceled at the snapshot, processing, invoiced, in transit or unavailable.</div>
       <div class="statline"><b>Stat:</b> 97.0% of orders end up delivered; the biggest leak is 1,637 approved orders that never shipped, and 1,182 shipped orders had not arrived at the snapshot. <b>Takeaway:</b> the pipeline leaks before shipping, not at the doorstep.</div>
     </div>
   </div>
@@ -230,15 +230,15 @@ footer a{color:var(--accent)}
   <!-- ============ CHARTS ROW 7: WATERFALL + WORD CLOUD ============ -->
   <div class="grid2b">
     <div class="panel">
-      <h3><span id="wfTitle">Waterfall — what moved revenue, 2017 → 2018</span><span class="fixed-badge">State slicer only: period and category do not apply</span></h3>
+      <h3><span id="wfTitle">Waterfall: what moved revenue, 2017 → 2018</span><span class="fixed-badge">State slicer only: period and category do not apply</span></h3>
       <div class="chartbox sm"><canvas id="wfChart"></canvas></div>
-      <div class="note">Delivered orders in the selected state (the period and category slicers do not apply — this panel is the 2017 → 2018 category bridge, and 2018 covers Jan–Aug purchases against the full 2017). The top 5 gaining and top 3 shrinking categories are shown individually; the other 66 categories are netted into one bar.</div>
+      <div class="note">Delivered orders in the selected state (the period and category slicers do not apply, this panel is the 2017 → 2018 category bridge, and 2018 covers Jan–Aug purchases against the full 2017). The top 5 gaining and top 3 shrinking categories are shown individually; the other 66 categories are netted into one bar.</div>
       <div class="statline" id="statWaterfall"></div>
     </div>
     <div class="panel">
-      <h3>Word cloud — what customers write in reviews<span class="fixed-badge">Fixed comparison — ignores slicers by design</span></h3>
+      <h3>Word cloud: what customers write in reviews<span class="fixed-badge">Fixed comparison: ignores slicers by design</span></h3>
       <div class="cloud" id="wordCloud"></div>
-      <div class="note">Word size = frequency across the 39,073 written comments left on delivered orders (Portuguese stopwords removed; 14,162 distinct words). The vocabulary is delivery-obsessed — <em>prazo</em> (deadline) 8,262 mentions, <em>antes</em> (early) 5,592, <em>chegou</em> (arrived) 5,396 — and comments mentioning <em>antes</em> average 4.69 stars, vs 3.60 for comments about the <em>produto</em> itself.</div>
+      <div class="note">Word size = frequency across the 39,073 written comments left on delivered orders (Portuguese stopwords removed; 14,162 distinct words). The vocabulary is delivery-obsessed, <em>prazo</em> (deadline) 8,262 mentions, <em>antes</em> (early) 5,592, <em>chegou</em> (arrived) 5,396, and comments mentioning <em>antes</em> average 4.69 stars, vs 3.60 for comments about the <em>produto</em> itself.</div>
       <div class="statline"><b>Stat:</b> Comments mentioning <em>antes</em> (early) average 4.69 stars and <em>recomendo</em> 4.55, while comments about the <em>produto</em> itself average just 3.60. <b>Takeaway:</b> praise is earned by the delivery, complaints land on the product.</div>
     </div>
   </div>
@@ -246,7 +246,7 @@ footer a{color:var(--accent)}
 
   <!-- ============ CHARTS ROW 8: RFM SEGMENTS (Q21) ============ -->
   <div class="panel">
-    <h3>RFM customer segments: who the revenue comes from<span class="fixed-badge">Fixed comparison — ignores slicers by design</span></h3>
+    <h3>RFM customer segments: who the revenue comes from<span class="fixed-badge">Fixed comparison: ignores slicers by design</span></h3>
     <div class="grid2">
       <div>
         <div class="chartbox sm"><canvas id="rfmChart"></canvas></div>
@@ -263,10 +263,10 @@ footer a{color:var(--accent)}
   <div class="panel">
     <h3>Data source</h3>
     <div class="srcgrid">
-      <div><strong>Dataset:</strong> <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank" rel="noopener">Brazilian E-Commerce Public Dataset by Olist</a> (Kaggle), licence <strong>CC BY-NC-SA 4.0</strong> — downloaded from a public GitHub mirror and verified table by table against the canonical Kaggle release.</div>
-      <div><strong>Coverage:</strong> 99,441 orders · 112,650 order items · 103,886 payment rows · 99,224 reviews · 32,951 products · 3,095 sellers. Orders placed 4 Sep 2016 – 17 Oct 2018; customers in all 27 Brazilian states.</div>
-      <div><strong>Scope of the figures:</strong> delivered orders only — 96,478 of 99,441 (97.0%). The 625 canceled orders and the orders still in transit at the October 2018 snapshot are excluded, so purchase months run Sep 2016 – Aug 2018. Revenue is item price only; freight is reported separately (16.6% on top of item revenue).</div>
-      <div><strong>Boundaries &amp; model:</strong> state boundaries © IBGE (territorial meshes, simplified). The matching Power BI package — star schema (315,977 fact rows), DAX measures, page layout spec and 21 business questions, each answered with a different visual type — lives in this project under <code>dashboard/powerbi/</code>.</div>
+      <div><strong>Dataset:</strong> <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank" rel="noopener">Brazilian E-Commerce Public Dataset by Olist</a> (Kaggle), licence <strong>CC BY-NC-SA 4.0</strong>, downloaded from a public GitHub mirror and verified table by table against the canonical Kaggle release.</div>
+      <div><strong>Coverage:</strong> 99,441 orders · 112,650 order items · 103,886 payment rows · 99,224 reviews · 32,951 products · 3,095 sellers. Orders placed 4 Sep 2016–17 Oct 2018; customers in all 27 Brazilian states.</div>
+      <div><strong>Scope of the figures:</strong> delivered orders only, 96,478 of 99,441 (97.0%). The 625 canceled orders and the orders still in transit at the October 2018 snapshot are excluded, so purchase months run Sep 2016–Aug 2018. Revenue is item price only; freight is reported separately (16.6% on top of item revenue).</div>
+      <div><strong>Boundaries &amp; model:</strong> state boundaries © IBGE (territorial meshes, simplified). The matching Power BI package, star schema (315,977 fact rows), DAX measures, page layout spec and 21 business questions, each answered with a different visual type, lives in this project under <code>dashboard/powerbi/</code>.</div>
     </div>
   </div>
 
@@ -278,9 +278,9 @@ footer a{color:var(--accent)}
     Data: <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank" rel="noopener">Brazilian E-Commerce Public Dataset by Olist</a>
     (Kaggle, CC BY-NC-SA 4.0), downloaded from a public GitHub mirror and verified table by table
     (99,441 orders · 112,650 order items · 103,886 payments · 99,224 reviews).
-    <strong>Scope, stated openly:</strong> every figure uses <em>delivered</em> orders only — 96,478 of the
+    <strong>Scope, stated openly:</strong> every figure uses <em>delivered</em> orders only, 96,478 of the
     99,441 orders (97.0%); the 625 canceled orders and the orders still in transit at the October 2018
-    snapshot are excluded, so purchase months run Sep 2016 – Aug 2018. Revenue is item price only;
+    snapshot are excluded, so purchase months run Sep 2016–Aug 2018. Revenue is item price only;
     freight is shown separately (16.6% on top of item revenue). Delivery and review figures are
     order-level; an order containing several categories counts once in each of them.
     The geolocation table (1,000,163 ZIP-prefix rows) is ZIP-level aggregates and is not charted.
@@ -364,9 +364,9 @@ function kpiHTML(){
   cards.push(`<div class="kpi"><div><span class="v">${fmtR(c.rev)}</span></div><div class="l">Item revenue (delivered orders)</div>${dRev}</div>`);
   cards.push(`<div class="kpi"><div><span class="v">${fmtN(c.orders)}</span></div><div class="l">Delivered orders</div>${dOrd}</div>`);
   cards.push(`<div class="kpi"><div><span class="v">${fmtFull(aov)}</span></div><div class="l">Average order value</div>${dAov}</div>`);
-  cards.push(`<div class="kpi"><div><span class="v">${days?days.toFixed(1):"—"}</span> <span class="u">days</span></div><div class="l">Avg delivery time</div>${deltaPct(days, pdays, false, " d")}</div>`);
-  cards.push(`<div class="kpi"><div><span class="v">${score?score.toFixed(2):"—"}</span> <span class="u">/ 5</span></div><div class="l">Avg review score</div>${deltaPct(score, pscore, true, "")}</div>`);
-  cards.push(`<div class="kpi"><div><span class="v">${fsh?fsh.toFixed(1):"—"}</span> <span class="u">%</span></div><div class="l">Freight share of revenue</div>${deltaPct(fsh, pfsh, false, " pp")}</div>`);
+  cards.push(`<div class="kpi"><div><span class="v">${days?days.toFixed(1):"-"}</span> <span class="u">days</span></div><div class="l">Avg delivery time</div>${deltaPct(days, pdays, false, " d")}</div>`);
+  cards.push(`<div class="kpi"><div><span class="v">${score?score.toFixed(2):"-"}</span> <span class="u">/ 5</span></div><div class="l">Avg review score</div>${deltaPct(score, pscore, true, "")}</div>`);
+  cards.push(`<div class="kpi"><div><span class="v">${fsh?fsh.toFixed(1):"-"}</span> <span class="u">%</span></div><div class="l">Freight share of revenue</div>${deltaPct(fsh, pfsh, false, " pp")}</div>`);
   return cards.join("");
 }
 
@@ -388,7 +388,7 @@ function drawTrend(){
 }
 function drawStates(){
   const pairs = DATA.states.map(s=>[s, cell(selYear, s, selCat).rev]).sort((a,b)=>b[1]-a[1]).slice(0,12);
-  document.getElementById("stateTitle").textContent = "Revenue by customer state — top 12";
+  document.getElementById("stateTitle").textContent = "Revenue by customer state, top 12";
   if(stateChart) stateChart.destroy();
   stateChart = new Chart(document.getElementById("stateChart"), {type:"bar",
     data:{labels:pairs.map(p=>p[0]), datasets:[{data:pairs.map(p=>p[1]),
@@ -426,7 +426,7 @@ function drawDeliv(){
   const c = cur();
   const mids = [2.5, 8, 13, 18, 25.5, 40], names = ["0–5 d","6–10 d","11–15 d","16–20 d","21–30 d","31+ d"];
   const pts = c.bk.map((b,i)=> b[1] ? {x:mids[i], y:+(b[0]/b[1]).toFixed(2), r:Math.max(5, Math.sqrt(b[1])/4), n:b[1], band:names[i]} : null).filter(Boolean);
-  const lateRate = c.dcnt ? (c.late/c.dcnt*100).toFixed(1) : "—";
+  const lateRate = c.dcnt ? (c.late/c.dcnt*100).toFixed(1) : "-";
   document.getElementById("delivNote").innerHTML =
     `Bubble size = orders in the delivery-time band. In the current selection <strong>${lateRate}%</strong> of orders arrived after the promised date. ` +
     `Across the full dataset, late orders average 2.57 stars vs 4.29 for on-time orders.`;
@@ -454,7 +454,7 @@ function drawWhen(){
   const w = DATA.weekdayHour[`${selYear}|${selState}`] || {weekday:Array(7).fill(0), hour:Array(24).fill(0)};
   const isW = whenMode==="weekday";
   const labels = isW ? ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"] : Array.from({length:24},(_,h)=>h+":00");
-  document.getElementById("whenTitle").textContent = isW ? "When do people order? — by weekday" : "When do people order? — by hour of day";
+  document.getElementById("whenTitle").textContent = isW ? "When do people order?, by weekday" : "When do people order?, by hour of day";
   if(whenChart) whenChart.destroy();
   whenChart = new Chart(document.getElementById("whenChart"), {type:"bar",
     data:{labels, datasets:[{data:isW?w.weekday:w.hour, backgroundColor:"#3d9a8f", borderRadius:4}]},
@@ -517,7 +517,7 @@ function drawMap(){
     if(mapHover===f.uf){ ctx.lineWidth = 1.5*dpr; ctx.strokeStyle = "#14201d"; ctx.stroke(f.path); } });
   document.getElementById("mapMax").textContent = fmtR(maxRev);
   document.getElementById("mapTitle").textContent =
-    `Choropleth — revenue by state · ${selYear==="ALL"?"2016–2018":selYear}${selCat==="ALL"?"":" · "+CATNAME(selCat)}`;
+    `Choropleth, revenue by state · ${selYear==="ALL"?"2016–2018":selYear}${selCat==="ALL"?"":" · "+CATNAME(selCat)}`;
 }
 mapCanvas.addEventListener("mousemove", e=>{
   const r = mapCanvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
@@ -527,7 +527,7 @@ mapCanvas.addEventListener("mousemove", e=>{
   const uf = hit ? hit.uf : null;
   if(uf!==mapHover){ mapHover = uf; drawMap(); }
   if(uf){ const rev = cell(selYear,uf,selCat).rev, tot = cell(selYear,"ALL",selCat).rev;
-    mapTip.textContent = `${DATA.stateNames[uf]} (${uf}) — ${fmtFull(rev)}${tot?` · ${(rev/tot*100).toFixed(1)}% of revenue`:""}`;
+    mapTip.textContent = `${DATA.stateNames[uf]} (${uf}), ${fmtFull(rev)}${tot?` · ${(rev/tot*100).toFixed(1)}% of revenue`:""}`;
     mapTip.style.left = Math.min(e.clientX-r.left+14, Math.max(0,mapCanvas.clientWidth-190))+"px";
     mapTip.style.top = (e.clientY-r.top+12)+"px"; mapTip.style.opacity = 1; }
   else mapTip.style.opacity = 0;
@@ -582,21 +582,21 @@ function drawHeat(){
   m.forEach((row,wd)=>row.forEach((v,hr)=>{ if(v>max){ max = v; pk[0]=wd; pk[1]=hr; pk[2]=v; } }));
   let html = `<div class="hhour">${Array.from({length:24},(_,h)=>`<span>${h%3===0?h:""}</span>`).join("")}</div>`;
   m.forEach((row,wd)=>{ html += `<div class="hrow"><div class="hlab">${DAYS[wd]}</div>` +
-    row.map((v,hr)=>`<div class="hcell" title="${DAYS[wd]} ${String(hr).padStart(2,"0")}:00 — ${fmtN(v)} orders" style="background:${mixc("#eef6f4","#0f766e", max?Math.sqrt(v/max):0)}"></div>`).join("") + `</div>`; });
+    row.map((v,hr)=>`<div class="hcell" title="${DAYS[wd]} ${String(hr).padStart(2,"0")}:00, ${fmtN(v)} orders" style="background:${mixc("#eef6f4","#0f766e", max?Math.sqrt(v/max):0)}"></div>`).join("") + `</div>`; });
   document.getElementById("heatmap").innerHTML = html;
   document.getElementById("heatNote").innerHTML =
-    `Peak in this selection: <strong>${DAYS[pk[0]]} ${String(pk[1]).padStart(2,"0")}:00 — ${fmtN(pk[2])} orders</strong>. ` +
+    `Peak in this selection: <strong>${DAYS[pk[0]]} ${String(pk[1]).padStart(2,"0")}:00, ${fmtN(pk[2])} orders</strong>. ` +
     `In the full dataset, 62.0% of orders are placed between 09:00 and 18:00 and only 4.8% between midnight and 06:00; weekends take 23.0% of orders, with a Sunday-evening bump. Follows the period and state slicers.`;
 }
 
-/* funnel (static — all 99,441 orders by design) */
+/* funnel (static, all 99,441 orders by design) */
 function drawFunnel(){
   const f = DATA.funnel;
   const stages = [["Orders placed", f.created, "#0b5a51"], ["Approved", f.approved, "#0f766e"],
                   ["Shipped to customer", f.shipped, "#178a7d"], ["Delivered", f.delivered, "#3d9a8f"]];
   let html = stages.map((s,i)=>`${i?`<div class="fconv">▼ ${(s[1]/stages[i-1][1]*100).toFixed(1)}% continue</div>`:""}` +
     `<div class="fstage" style="width:${Math.max(38, s[1]/f.created*100).toFixed(1)}%;background:${s[2]}"><div class="fv">${fmtN(s[1])}</div><div class="fl">${s[0]} · ${(s[1]/f.created*100).toFixed(1)}% of placed</div></div>`).join("");
-  html += `<div class="fstage" style="width:100%;background:#fdecec;color:#b91c1c;margin-top:6px"><div class="fl" style="font-size:12.5px;font-weight:700;opacity:1">✕ Canceled — ${fmtN(f.canceled)} orders (${(f.canceled/f.created*100).toFixed(1)}%) exit the pipeline</div></div>`;
+  html += `<div class="fstage" style="width:100%;background:#fdecec;color:#b91c1c;margin-top:6px"><div class="fl" style="font-size:12.5px;font-weight:700;opacity:1">✕ Canceled, ${fmtN(f.canceled)} orders (${(f.canceled/f.created*100).toFixed(1)}%) exit the pipeline</div></div>`;
   document.getElementById("funnel").innerHTML = html;
 }
 
@@ -611,14 +611,14 @@ function drawWaterfall(){
                  {l:`Other ${dl.length-8} categories`, d:dl.slice(5,-3).reduce((a,p)=>a+p[1],0), k:"o"},
                  ...dl.slice(-3).map(p=>({l:CATNAME(p[0]), d:p[1], k:"l"}))];
   let run = t17;
-  const data = [[0,t17]], cols = ["#687672"], tips = [`${fmtFull(t17)} — 2017 total`];
+  const data = [[0,t17]], cols = ["#687672"], tips = [`${fmtFull(t17)}, 2017 total`];
   steps.forEach(s=>{ const a = run, b = run + s.d;
     data.push([Math.min(a,b), Math.max(a,b)]);
     cols.push(s.k==="g" ? "#059669" : s.k==="l" ? "#dc2626" : AMBER);
     tips.push(`${s.l}: ${s.d>=0?"+":"−"}${fmtFull(Math.abs(s.d))}`); run = b; });
-  data.push([0,t18]); cols.push("#687672"); tips.push(`${fmtFull(t18)} — 2018 total (Jan–Aug)`);
+  data.push([0,t18]); cols.push("#687672"); tips.push(`${fmtFull(t18)}, 2018 total (Jan–Aug)`);
   document.getElementById("wfTitle").textContent =
-    `Waterfall — what moved revenue, 2017 → 2018${selState!=="ALL" ? " · "+DATA.stateNames[selState] : ""}`;
+    `Waterfall, what moved revenue, 2017 → 2018${selState!=="ALL" ? " · "+DATA.stateNames[selState] : ""}`;
   if(wfChart) wfChart.destroy();
   wfChart = new Chart(document.getElementById("wfChart"), {type:"bar",
     data:{labels:["2017", ...steps.map(s=>s.l), "2018"], datasets:[{data, backgroundColor:cols, borderRadius:4}]},
@@ -627,7 +627,7 @@ function drawWaterfall(){
       plugins:{legend:{display:false}, tooltip:{callbacks:{label:(t)=>tips[t.dataIndex]}}}}});
 }
 
-/* RFM segments (static — full delivered dataset, Q21) */
+/* RFM segments (static, full delivered dataset, Q21) */
 let rfmChart;
 function drawRfm(){
   const rfm = DATA.rfm;
@@ -762,12 +762,12 @@ function updateStats(){
   setStat("statWaterfall", `<b>Stat:</b> In ${selState==="ALL" ? "all Brazil" : DATA.stateNames[selState]}, revenue ${net>=0 ? "rose" : "fell"} by ${fmtFull(Math.abs(net))} from 2017 to 2018 (Jan-Aug); biggest builder ${CATNAME(dl[0][0])} (${dl[0][1]>=0?"+":""}${fmtFull(dl[0][1])}), biggest drag ${CATNAME(dl[dl.length-1][0])} (${fmtFull(dl[dl.length-1][1])}). <b>Takeaway:</b> ${dl[0][1] > 0 && dl[dl.length-1][1] < 0 ? "growth and decline sit side by side across categories" : "the bridge is one-sided in this state"}.`);
 }
 
-/* word cloud (static — full delivered-order review corpus) */
+/* word cloud (static, full delivered-order review corpus) */
 function drawCloud(){
   const wc = DATA.wordCloud, max = wc.words.length ? wc.words[0].n : 1;
   document.getElementById("wordCloud").innerHTML = wc.words.map((w,i)=>{
     const col = i<3 ? "#0b5a51" : i<10 ? "#0f766e" : i<22 ? "#3d9a8f" : "#79a89f";
-    return `<span title="${w.w} — ${fmtN(w.n)} mentions" style="font-size:${(11+24*Math.sqrt(w.n/max)).toFixed(1)}px;color:${i%11===7?AMBER:col}">${w.w}</span>`; }).join("");
+    return `<span title="${w.w}, ${fmtN(w.n)} mentions" style="font-size:${(11+24*Math.sqrt(w.n/max)).toFixed(1)}px;color:${i%11===7?AMBER:col}">${w.w}</span>`; }).join("");
 }
 
 function refresh(){
